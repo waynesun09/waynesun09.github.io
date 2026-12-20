@@ -1,0 +1,11 @@
+# OS and editor files
+.DS_Store
+*.swp
+.idea/
+.vscode/
+
+# Local scratch
+tmp/
+
+# Private patterns for the public-content check; never commit
+.sensitive-patterns.local

@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agentic engineering 2026</title>
+<meta name="claude:search" content="A personal year-in-review of agentic engineering work in 2026, with hand-drawn illustrations: a mountain range of monthly activity, a metro-line route through the year, a layered agent stack, a signal timeline showing which public ideas came first, what I built, and which releases consolidated them, a 2027 sunrise of predictions, and a map of the seven shifts 2027 asks of engineers with a seven-move plan for 2027. Reads like an annual report cover with chapters, numbers and references.">
+<meta name="description" content="Year in review 2026: agentic engineering across private research notes, the open-source fullsend project, a personal workspace and a shared agent base, plus 2027 predictions from industry, X and Reddit. Illustrations are inline SVG; one inline script draws the activity range and runs the index and diagram zoom. No external scripts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=Sofia+Sans+Condensed:wght@700;800&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#FFFFFF; --panel:#FFFFFF; --side:#F7F3F0; --ink:#151312; --muted:#5E5650; --line:#E7E0DA;
+  --accent:#D63A12; --hot:#FF4A1C; --accent-soft:#FFE7DE; --warn:#A35200; --warn-soft:#FBEBD8;
+  --bad:#B42318; --bad-soft:#F9E1DE; --ok:#1F7A3D; --ok-soft:#E0F1E5; --code:#F3EEEA;
+  --r1:#FF4A1C; --r2:#2B2522; --r3:#FF9A74; --r4:#9C8F86; --sky:#FFF4EE; --far:#F4E3DA; --ground:#151312;
+  --sans:"Instrument Sans","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --disp:"Sofia Sans Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#120D0B; --panel:#1B1411; --side:#1A1310; --ink:#F4ECE6; --muted:#B3A79F; --line:#3A2C25;
+    --accent:#FF7A52; --hot:#FF5A2C; --accent-soft:#3A1B10; --warn:#F5A040; --warn-soft:#3A2A12;
+    --bad:#F87171; --bad-soft:#3B1A1A; --ok:#5ED08A; --ok-soft:#14301E; --code:#241A16;
+    --r1:#FF5A2C; --r2:#D9CCC3; --r3:#B8573A; --r4:#6E5F56; --sky:#1C1310; --far:#2A1C16; --ground:#050302;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#120D0B; --panel:#1B1411; --side:#1A1310; --ink:#F4ECE6; --muted:#B3A79F; --line:#3A2C25;
+  --accent:#FF7A52; --hot:#FF5A2C; --accent-soft:#3A1B10; --warn:#F5A040; --warn-soft:#3A2A12;
+  --bad:#F87171; --bad-soft:#3B1A1A; --ok:#5ED08A; --ok-soft:#14301E; --code:#241A16;
+  --r1:#FF5A2C; --r2:#D9CCC3; --r3:#B8573A; --r4:#6E5F56; --sky:#1C1310; --far:#2A1C16; --ground:#050302;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip}
+.layout{min-height:100vh}
+nav.side{position:fixed;top:0;bottom:0;left:0;width:270px;z-index:40;overflow-y:auto;background:var(--side);border-right:1px solid var(--line);padding:calc(22px + env(safe-area-inset-top,0px)) 18px 40px;transform:translateX(-100%);visibility:hidden;transition:transform .2s ease,visibility .2s}
+nav.side.open{transform:none;visibility:visible;box-shadow:0 0 24px rgba(0,0,0,.25)}
+.nav-toggle{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:12px;z-index:41;font:600 13px var(--sans);padding:8px 14px;min-height:40px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+@media (max-width:1599px){ nav.side{padding-top:calc(64px + env(safe-area-inset-top,0px))} }
+@media (min-width:1600px){
+  nav.side{transform:none;visibility:visible;transition:none}
+  nav.side.open{box-shadow:none}
+  .nav-toggle{display:none}
+}
+@media (max-width:1240px){ main{padding-top:64px} }
+nav.side .brand{font:800 22px/1.1 var(--disp);margin:0 0 4px}
+nav.side .sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+nav.side h4{font-size:13px;color:var(--muted);margin:18px 0 6px;font-weight:600}
+nav.side a{display:block;color:var(--ink);text-decoration:none;font-size:14px;padding:5px 8px;border-radius:6px;border-left:3px solid transparent}
+nav.side a:hover{background:var(--accent-soft)}
+nav.side a.active{border-left-color:var(--hot);background:var(--accent-soft);font-weight:600}
+main{width:100%;max-width:1040px;margin-inline:auto;padding:36px 40px 80px}
+header.top h1{font:800 clamp(38px,6vw,60px)/1.02 var(--disp);margin:0 0 12px;letter-spacing:-.01em}
+header.top .lede{font-size:18px;color:var(--ink);margin:0 0 8px;max-width:68ch}
+header.top .meta{font-size:13.5px;color:var(--muted)}
+section{padding-top:22px;margin-top:40px;border-top:2px solid var(--ink)}
+section h2{font:800 clamp(28px,4vw,40px)/1.05 var(--disp);margin:0 0 12px}
+section h3{font-size:18px;margin:24px 0 8px}
+p{margin:8px 0;max-width:72ch}
+ul,ol{padding-left:22px;margin:8px 0}
+li{margin:4px 0}
+a{color:var(--accent)}
+code{font-family:var(--mono);font-size:.86em;background:var(--code);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre.code{font-family:var(--mono);font-size:13px;line-height:1.5;background:var(--code);padding:14px 16px;border-radius:8px;overflow-x:auto;margin:10px 0}
+pre.code code{background:none;padding:0}
+.callout{border-left:4px solid var(--hot);background:var(--accent-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
+.callout.warn{border-color:var(--warn);background:var(--warn-soft)}
+.callout > b:first-child{display:block;margin-bottom:2px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.card .k{font-size:13px;color:var(--muted)}
+.card .v{font-weight:600;margin-top:2px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;margin:18px 0 6px;border-top:1px solid var(--line)}
+.stat{padding:12px 14px 10px 0}
+.stat b{display:block;font:800 clamp(36px,5vw,54px)/1 var(--disp);color:var(--hot)}
+.stat span{font-size:14px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin:12px 0;font-size:14.5px;background:var(--panel);border:1px solid var(--line)}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+th{background:var(--side);font-size:13px;font-weight:600}
+tr:last-child td{border-bottom:none}
+.scroll{overflow-x:auto}
+/* Illustrations: theme-aware through the page tokens. */
+svg.sv text{font-family:var(--sans);fill:var(--ink)}
+svg.sv .h{font:800 20px var(--disp)}
+svg.sv .t{font-size:13px;font-weight:700}
+svg.sv .d{font-size:12px;fill:var(--muted)}
+svg.sv .hot{fill:var(--hot)}
+svg.sv .ln{fill:none;stroke:var(--muted);stroke-width:1.5}
+svg.sv .guide{stroke:var(--line);stroke-width:1;stroke-dasharray:2 4}
+figure.diagram{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin:16px 0;overflow-x:auto;position:relative;cursor:zoom-in}
+figure.diagram svg{display:block;max-width:100%;height:auto;margin:0 auto}
+figure.diagram figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+figure.hero{padding:0;overflow:hidden;border:0;border-radius:14px;background:var(--sky)}
+figure.hero figcaption{padding:0 16px 12px}
+sup.cite{font-size:.72em;line-height:0;margin-left:1px}
+sup.cite a{text-decoration:none}
+ol.refs li{margin:6px 0;font-size:14.5px}
+ol.refs li:target{background:var(--accent-soft)}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap}
+.pill.ok{background:var(--ok-soft);color:var(--ok)}
+.pill.warn{background:var(--warn-soft);color:var(--warn)}
+.pill.info{background:var(--accent-soft);color:var(--accent)}
+.chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:14px 0}
+.chap{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.chap .when{font:800 15px var(--disp);color:var(--hot)}
+.chap h3{margin:2px 0 6px;font-size:18px}
+.chap ul{font-size:15px}
+.bars{margin:12px 0}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:6px 0;font-size:14.5px}
+.bar i{display:block;height:16px;background:var(--hot);border-radius:3px}
+.bar i.b{background:var(--r2)}
+.bar em{font-style:normal;font-weight:700;text-align:right}
+.quote{border-left:3px solid var(--line);padding:2px 0 2px 14px;margin:12px 0}
+.quote .who{font-weight:700}
+.quote .src{font-size:13.5px;color:var(--muted)}
+.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:12px 0}
+.move{border-top:3px solid var(--hot);padding:10px 2px 4px}
+.move p{margin:4px 0;font-size:15.5px}
+.rhythm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;margin:12px 0;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.rhythm div{padding:12px 14px;border-right:1px solid var(--line)}
+.rhythm div:last-child{border-right:0}
+.rhythm b{display:block;font:800 22px var(--disp);color:var(--hot)}
+.rhythm span{font-size:15px}
+.lab{font-size:12px;font-weight:600;color:var(--muted)}
+.diagram-expand{position:absolute;top:8px;right:8px;font:12px var(--sans);padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+.dz-overlay{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column}
+.dz-overlay[hidden]{display:none}
+.dz-bar{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:var(--side)}
+.dz-bar .dz-title{flex:1;font-weight:600}
+.dz-bar button{font:13px var(--sans);padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);cursor:pointer}
+.dz-stage{flex:1;overflow:auto;padding:24px;cursor:grab}
+.dz-stage.dragging{cursor:grabbing}
+.dz-stage svg{display:block;margin:0 auto;height:auto}
+.dz-hint{font-size:12px;color:var(--muted);padding:6px 14px;border-top:1px solid var(--line)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--hot);outline-offset:2px}
+@media (max-width:900px){
+  main{padding:64px 16px 60px}
+  .cards{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bar{grid-template-columns:minmax(0,9em) minmax(0,1fr) 3em}
+}
+@media(max-width:600px){table{font-size:13px}.stack,.stack tbody{display:block;width:100%}.stack colgroup{display:none}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="layout">
+<button type="button" class="nav-toggle" aria-controls="page-index" aria-expanded="false">&#9776; Contents</button>
+<nav class="side" id="page-index" aria-label="Page index">
+  <p class="brand">2026 in review</p>
+  <p class="sub">Agentic engineering · 2026-12-19</p>
+  <h4>Start here</h4>
+  <a href="#summary">The year at a glance</a>
+  <h4>The journey</h4>
+  <a href="#route">Route through the year</a>
+  <a href="#chapters">Five chapters</a>
+  <a href="#fullsend">fullsend in numbers</a>
+  <a href="#stack">The stack I built to work</a>
+  <a href="#echoes">Ideas in the air</a>
+  <a href="#lessons">What the year taught</a>
+  <h4>Looking ahead</h4>
+  <a href="#predictions">2027: what others predict</a>
+  <a href="#bets">2027: where my work points</a>
+  <a href="#survive">How I survive 2027</a>
+  <h4>Status</h4>
+  <a href="#related">References</a>
+</nav>
+
+<main>
+  <header class="top">
+    <h1>2026: from one local AI session to a bench of agents that ship</h1>
+    <p class="lede">One page covering the year: what I built, in what order, which public signals it grew from, and what people expect from 2027. Most of the work went into fullsend, an open-source project that runs coding agents on every issue and pull request.</p>
+    <p class="meta">Audience: engineers who want the arc of a year of agentic engineering without reading 400 research notes, and me, to hold it in one place. Covers November 2025 to 19 December 2026. Updated 2026-12-19.</p>
+  </header>
+  <div class="callout warn"><b>AI-assisted, check the sources</b>Drafted with Claude Opus 5.5 from git history, research docs and web sources gathered by sub-agents. Gemini 4 Neon checked the facts and attribution against the sources, Gemini 3.8 Flash reviewed the prose in two passes, and their findings are applied. Numbers like <sup class="cite">[<a href="#ref-1">1</a>]</sup> link to the source. Private notes are cited as not public, and security findings are left out on purpose.</div>
+
+  <section id="summary">
+    <h2>The year at a glance</h2>
+    <figure class="diagram hero" id="range-fig">
+      <svg class="sv" id="range" viewBox="0 0 1200 470" role="img" aria-label="Monthly commits in four repos drawn as a mountain range, November 2025 to December 2026, with milestone flags and a 2027 sun">
+        <defs>
+          <linearGradient id="g-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky)"/><stop offset="1" stop-color="var(--far)"/></linearGradient>
+          <radialGradient id="g-sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="var(--hot)"/><stop offset="1" stop-color="var(--r3)"/></radialGradient>
+        </defs>
+        <rect width="1200" height="470" fill="url(#g-sky)"/>
+        <g id="range-sun"></g>
+        <g id="range-ridges"></g>
+        <g id="range-flags"></g>
+        <g id="range-axis"></g>
+      </svg>
+      <figcaption>My agent workspace began with my research notes, so it runs from the start of the chart. Activity moved into fullsend in spring. On 25 July I split it into separate workspaces sharing one agent base: the workspace and agent-base ridges continue that first workspace rather than start it. Each ridge is one repo's commits per month, drawn to the same scale: fullsend (my commits only), my research notes, my workspace and my shared agent base. The flags mark turning points; the sun on the right is 2027.<sup class="cite">[<a href="#ref-1">1</a>]</sup></figcaption>
+    </figure>
+    <div class="stats">
+      <div class="stat"><b>2,325</b><span>fullsend commits, 19% of the project's 12,547<sup class="cite">[<a href="#ref-1">1</a>]</sup></span></div>
+      <div class="stat"><b>309</b><span>pull requests merged across 19 fullsend-ai repos<sup class="cite">[<a href="#ref-2">2</a>]</sup></span></div>
+      <div class="stat"><b>1,188</b><span>pull requests reviewed by my review agents, posted under my GitHub identity; 489 of those PRs were opened by bots<sup class="cite">[<a href="#ref-2">2</a>]</sup></span></div>
+      <div class="stat"><b>~400</b><span>research docs and pages across two repos<sup class="cite">[<a href="#ref-3">3</a>]</sup></span></div>
+      <div class="stat"><b>14,575</b><span>agent sessions indexed for recall<sup class="cite">[<a href="#ref-3">3</a>]</sup></span></div>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="k">The shift</div><div class="v">From writing code with one agent to running a bench of agents and checking their work.</div></div>
+      <div class="card"><div class="k">The honest part</div><div class="v">Many ideas were in the air, and the team and architecture choices steered much of the year. Most of my builds followed a public signal or that lead, but my GitLab CI agent ran nearly six months before the February 2026 wave. See <a href="#echoes">Ideas in the air</a>.</div></div>
+      <div class="card"><div class="k">The cost</div><div class="v">Context overflow. The answer became pages like this one, and a <a href="#survive">plan for 2027</a> built on guarding attention.</div></div>
+    </div>
+  </section>
+
+  <section id="route">
+    <h2>Route through the year</h2>
+    <p>Five chapters, each a station on one line. Each change of direction came from what the previous chapter taught.</p>
+    <figure class="diagram">
+      <svg class="sv" viewBox="0 0 1000 300" role="img" aria-label="Metro line through five chapters of the year">
+        <path d="M60 210 H230 L290 150 H470 L530 210 H690 L750 120 H940" fill="none" stroke="var(--line)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M60 210 H230 L290 150 H470 L530 210 H690 L750 120 H940" fill="none" stroke="var(--hot)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+        <g>
+          <circle cx="100" cy="210" r="15" fill="var(--panel)" stroke="var(--ink)" stroke-width="5"/>
+          <text class="t" x="100" y="255" text-anchor="middle">Prologue</text><text class="d" x="100" y="272" text-anchor="middle">Nov–Dec 2025</text>
+          <text class="d" x="100" y="175" text-anchor="middle">orchestrators,</text><text class="d" x="100" y="189" text-anchor="middle">first sub-agents</text>
+          <circle cx="330" cy="150" r="15" fill="var(--panel)" stroke="var(--ink)" stroke-width="5"/>
+          <text class="t" x="330" y="195" text-anchor="middle">CI agents</text><text class="d" x="330" y="212" text-anchor="middle">Jan–Mar</text>
+          <text class="d" x="330" y="115" text-anchor="middle">cicaddy, skills,</text><text class="d" x="330" y="129" text-anchor="middle">first articles</text>
+          <circle cx="450" cy="150" r="15" fill="var(--panel)" stroke="var(--ink)" stroke-width="5"/>
+          <text class="t" x="460" y="105" text-anchor="middle">fullsend</text><text class="d" x="460" y="88" text-anchor="middle">Apr–Jun</text>
+          <text class="d" x="440" y="190" text-anchor="middle">sandboxes, tokens,</text><text class="d" x="440" y="204" text-anchor="middle">review squad</text>
+          <circle cx="640" cy="210" r="15" fill="var(--panel)" stroke="var(--ink)" stroke-width="5"/>
+          <text class="t" x="640" y="255" text-anchor="middle">Shared base</text><text class="d" x="640" y="272" text-anchor="middle">Jul–Sep</text>
+          <text class="d" x="640" y="175" text-anchor="middle">many runtimes,</text><text class="d" x="640" y="189" text-anchor="middle">busiest month</text>
+          <circle cx="880" cy="120" r="19" fill="var(--hot)" stroke="var(--ink)" stroke-width="5"/>
+          <text class="t" x="880" y="170" text-anchor="middle">Gateways and memory</text><text class="d" x="880" y="187" text-anchor="middle">Oct–Dec</text>
+          <text class="d" x="880" y="78" text-anchor="middle">gateway, emulator,</text><text class="d" x="880" y="92" text-anchor="middle">memory-dream</text>
+        </g>
+      </svg>
+      <figcaption>The year as five stations, from the git history of my notes and workspace. Station spacing is not to scale.<sup class="cite">[<a href="#ref-3">3</a>]</sup></figcaption>
+    </figure>
+  </section>
+
+  <section id="chapters">
+    <h2>Five chapters</h2>
+    <p>Each chapter names the work that changed what came next.</p>
+    <div class="chapters">
+      <div class="chap"><div class="when">Nov–Dec 2025</div><h3>Prologue: how do agents plan?</h3>
+        <ul>
+          <li>Took apart an orchestrator to see how a user prompt becomes a plan; planned a GitLab agent.</li>
+          <li>Wrote the first Claude Code sub-agents and a docs-lookup skill.</li>
+          <li>Compared chain-of-thought with turn-by-turn inference in DSPy (a framework for programming prompts), then turned the sub-agents into spec writers rather than auto-implementers.<sup class="cite">[<a href="#ref-3">3</a>]</sup></li>
+        </ul></div>
+      <div class="chap"><div class="when">Jan–Mar 2026</div><h3>Agents in CI, in public</h3>
+        <ul>
+          <li>Compared OpenCode with a GitLab agent; studied log anomaly detection for failure analysis.</li>
+          <li>Proposed a GitHub Action for cicaddy, a platform-agnostic AI agent for running AI workflows in CI pipelines, with prompts unified under DSPy; looked at Model Context Protocol (MCP) gateways and model serving.</li>
+          <li>March: 110 commits to my research notes. Published an article on agentic workflows in CI pipelines; mapped multi-agent orchestrators, skill design patterns and sandboxes; fullsend's repo opened on 6 March.<sup class="cite">[<a href="#ref-3">3</a>; <a href="#ref-1">1</a>]</sup></li>
+        </ul></div>
+      <div class="chap"><div class="when">Apr–Jun 2026</div><h3>fullsend becomes the centre</h3>
+        <ul>
+          <li>An architecture-level choice went all in on NVIDIA OpenShell as the agent sandbox, and the team picked it up directly (first team PR merged 8 Apr).</li>
+          <li>Credential isolation with the team: teammates kept tokens outside the agent sandbox, and I rolled out a teammate's design for an OIDC token mint that replaced stored PATs, plus reusable workflows.</li>
+          <li>The review-squad and fix-and-verify skills arrived on 7 May, for multi-model review in my own workflow.</li>
+          <li>May: 422 fullsend commits. June: an agentic SDLC pilot assessment across teams and an orchestrator study of Temporal and Hatchet.<sup class="cite">[<a href="#ref-3">3</a>; <a href="#ref-1">1</a>]</sup></li>
+        </ul></div>
+      <div class="chap"><div class="when">Jul–Sep 2026</div><h3>A shared base, many runtimes</h3>
+        <ul>
+          <li>25 July: I split my first agent workspace into separate workspaces sharing one agent base, which started with 10 sub-agents and 9 skills. That put work needing more scrutiny into its own workspace.</li>
+          <li>When access to models from more providers opened up, I rolled out pi, an open-source coding agent, as fullsend's second agent runtime (the coding agent that does the work) beside Claude Code (22 Aug; I filed the issue and fullsend's own code agent drafted the PR). OpenCode was another architecture-level choice; I pushed pi through first, and left OpenCode support to a developer from one of fullsend's user groups, with me as steward. On 3 Sep I added Codex as an opt-in third runtime. That moved fullsend off a single runtime and provider, toward agnostic support: config picks the runtime and model per agent, and per sub-agent on pi, within what each runtime supports. I audited community pi extensions against the sandbox and ported fullsend's tool security hooks into the shared base.</li>
+          <li>September: 251 workspace commits. Shared config at scale, "steer, don't cancel", dynamic model routing, an OpenShell field guide.<sup class="cite">[<a href="#ref-3">3</a>]</sup></li>
+        </ul></div>
+      <div class="chap"><div class="when">Oct–Dec 2026</div><h3>Gateways, memory, emulators</h3>
+        <ul>
+          <li>Open-weight models became usable only once shared inference gateways serving them were rolled out. I added support right away: a pi provider for the gateway (9 Oct) and an open-weight reviewer on my bench (21 Oct).</li>
+          <li>Routing every agent through an inference gateway; decision models; durable workspaces.</li>
+          <li>Memory layers, a session index and a weekly memory-dream pass that corrects agent memory notes against past sessions; a second-model advisor so agents decide instead of asking; a remote stack for driving agents from a phone.</li>
+          <li>A GitHub emulator, a teammate's project. The team and I agreed end-to-end tests were the bottleneck. As agents write more of the code, testing matters more. In November I pushed the emulator toward a full GitHub stand-in and moved it into the fullsend-ai org. Behaviour tests now run on it for every PR.</li>
+          <li>A refresh of my field guide for agentic jobs (agents in CI), set against a colleague's comparable new work; and two guides that go deeper into the stack behind inference, from the gateway down: workload identity with SPIFFE (an open standard for service IDs), and LLM metering.<sup class="cite">[<a href="#ref-3">3</a>]</sup></li>
+        </ul></div>
+    </div>
+  </section>
+
+  <section id="fullsend">
+    <h2>fullsend in numbers</h2>
+    <p>My share grew from 6 commits in March to 504 in October.<sup class="cite">[<a href="#ref-1">1</a>]</sup></p>
+    <div class="bars" id="fs-bars" aria-label="My fullsend commits per month">
+      <div class="bar"><span>Mar</span><i class="b" style="width:1.2%"></i><em>6</em></div>
+      <div class="bar"><span>Apr</span><i class="b" style="width:25.4%"></i><em>128</em></div>
+      <div class="bar"><span>May</span><i style="width:83.7%"></i><em>422</em></div>
+      <div class="bar"><span>Jun</span><i class="b" style="width:20.6%"></i><em>104</em></div>
+      <div class="bar"><span>Jul</span><i class="b" style="width:20.8%"></i><em>105</em></div>
+      <div class="bar"><span>Aug</span><i class="b" style="width:50.6%"></i><em>255</em></div>
+      <div class="bar"><span>Sep</span><i class="b" style="width:60.7%"></i><em>306</em></div>
+      <div class="bar"><span>Oct</span><i style="width:100%"></i><em>504</em></div>
+      <div class="bar"><span>Nov</span><i class="b" style="width:65.9%"></i><em>332</em></div>
+      <div class="bar"><span>Dec (to 19th)</span><i class="b" style="width:32.3%"></i><em>163</em></div>
+    </div>
+    <p class="lab">My commits on fullsend main per month, 2026. The two peaks are in accent.</p>
+    <div class="stats">
+      <div class="stat"><b>739</b><span>issues opened, 541 now closed<sup class="cite">[<a href="#ref-2">2</a>]</sup></span></div>
+      <div class="stat"><b>19</b><span>architecture decision records (ADRs) written and merged, from install modes to runtime-neutral hooks<sup class="cite">[<a href="#ref-1">1</a>]</sup></span></div>
+      <div class="stat"><b>120</b><span>project releases by the whole team, v0.0.1 on 2 Apr to v0.59.0 on 9 Dec<sup class="cite">[<a href="#ref-2">2</a>]</sup></span></div>
+    </div>
+    <h3>When each theme ran</h3>
+    <figure class="diagram">
+      <svg class="sv" viewBox="0 0 1000 470" role="img" aria-label="Ten themes of merged pull requests as bars across April to December">
+        <g id="gantt"></g>
+      </svg>
+      <figcaption>Themes of my merged fullsend-ai pull requests, April to December 2026, with the months each one was active and a sample PR. Grouped from PR titles; Jira, GitLab and the work on steering running agents lived in issues and ADR drafts, so it is not shown.<sup class="cite">[<a href="#ref-2">2</a>]</sup></figcaption>
+    </figure>
+  </section>
+
+  <section id="stack">
+    <h2>The stack I built to work</h2>
+    <p>Most of the year's leverage came from the layers under the project work: one shared base of agents, skills, hooks and memory, used on a main machine (macOS) and a workstation (Linux), and across five agent runtimes.</p>
+    <figure class="diagram">
+      <svg class="sv" viewBox="0 0 1000 520" role="img" aria-label="Six stacked slabs: hosts, runtimes, shared base, memory, projects, pages">
+        <g id="slabs"></g>
+      </svg>
+      <figcaption>The working stack as of December 2026, bottom to top. Counts come from the agent base's folders; slab thickness is not to scale. pi and OpenCode are open-source coding agents; Antigravity is Google's agent IDE and CLI.<sup class="cite">[<a href="#ref-3">3</a>]</sup></figcaption>
+    </figure>
+    <table class="stack">
+      <colgroup><col style="width:22%"><col style="width:78%"></colgroup>
+      <thead><tr><th>Role</th><th>Who sits on the bench</th></tr></thead>
+      <tbody>
+        <tr><td>Reviewers (8)</td><td>claude-researcher and a DeepSeek open-weight reviewer by default, then Gemini, OpenAI's Sol model and Codex for more model diversity; Grok only on request.</td></tr>
+        <tr><td>Implementers (5)</td><td>claude-coder, code-implementer, gemini-code-implementer, claude-auto-pr, git-workflow.</td></tr>
+        <tr><td>Advisor (1)</td><td>gemini-advisor returns PROCEED, CHANGE or ASK_USER, so work keeps moving without a question to me.</td></tr>
+        <tr><td>Skills (14)</td><td>review-squad, fix-and-verify, pr-lifecycle, ADR review, memory-dream, artifact-authoring, design and browser skills, worktree and rebase helpers.</td></tr>
+        <tr><td>Hooks</td><td>One set of security checks before and after tool calls. Claude Code runs them directly; Codex, pi and OpenCode each get a small adapter for their own hook interface (August). A global git hook scans each commit's staged changes for secrets, whether an agent or I made the commit (October).</td></tr>
+        <tr><td>Ported per runtime</td><td>The 13 review and coding agents, rewritten in each runtime's own definition format: TOML for Codex, Markdown for OpenCode. Also pi extensions, and a Claude Code workflow script that runs the PR sweep.</td></tr>
+        <tr><td>Scripts</td><td>Link and check each runtime's config, run the weekly memory dream pass, query PR queues, and check vendored skills for drift.</td></tr>
+        <tr><td>Memory</td><td>125 shared notes, a session index across every tool, and a weekly dream pass that corrects notes against what sessions settled.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="echoes">
+    <h2>Ideas in the air</h2>
+    <p>Plenty of ideas circulated this year. I read some signals and built on them; others I missed or never checked. The rows below are the ones I can date. In most, a public signal on X, Hacker News or a vendor blog came first, often months before my build, and my notes cite it before or alongside the build.<sup class="cite">[<a href="#ref-3">3</a>]</sup> One line of work ran ahead of the wave: agents in CI pipelines, where I built my first harness. Claude Code's GitHub Actions were already public, but my GitLab agent ran in August 2025, nearly six months before GitHub Agentic Workflows reached the Hacker News front page and technical preview in February 2026. cicaddy, its open-source successor, started the day that front-page post went up. What I added overall was a practical, balanced version that fit our stack, and it kept getting better as new models arrived.</p>
+    <figure class="diagram">
+      <svg class="sv" viewBox="0 0 1000 484" role="img" aria-label="Seven ideas, each a row with three markers in time from August 2025 to December 2026: public signal, my build, consolidated release; one row adds an architecture choice">
+        <g id="echo"></g>
+      </svg>
+      <figcaption>One row per idea, August 2025 to December 2026: the public signal (hollow circle), my own PR, ADR or tool (solid dot) and the consolidated release (square). The diamond marks an architecture-level choice, a signal of its own kind; it is placed when the team opened its first OpenShell PR (31 Mar), since the choice itself has no public date. In two rows the release came before my build. Dates come from the table below.</figcaption>
+    </figure>
+    <div class="scroll">
+    <table class="stack">
+      <colgroup><col style="width:18%"><col style="width:26%"><col style="width:34%"><col style="width:22%"></colgroup>
+      <thead><tr><th>Idea</th><th>Public signal</th><th>What I built: the practical choice</th><th>Wider consolidation</th></tr></thead>
+      <tbody>
+        <tr><td>Agents in CI pipelines</td><td>Claude Code's GitHub Actions, 22 May 2025, and GitHub Next's Agentic Workflows, repository created 12 Aug 2025<sup class="cite">[<a href="#ref-4">4</a>; <a href="#ref-5">5</a>]</sup>. The wave came later: GitHub Agentic Workflows on Hacker News's front page, 8 Feb 2026<sup class="cite">[<a href="#ref-6">6</a>]</sup></td><td>gitlab-agent-task, 25–29 Aug 2025: an agent in GitLab CI that reviews merge requests and runs scheduled analysis with MCP tools, on Gemini, OpenAI or Claude.<sup class="cite">[<a href="#ref-3">3</a>]</sup> cicaddy, 8 Feb 2026, made it open source and platform-agnostic<sup class="cite">[<a href="#ref-7">7</a>]</sup></td><td>GitHub Agentic Workflows technical preview, 13 Feb 2026<sup class="cite">[<a href="#ref-5">5</a>]</sup></td></tr>
+        <tr><td>No long-lived secrets in the agent</td><td>GitHub Agentic Workflows (gh-aw) safe outputs, August 2025, and NVIDIA OpenShell, public 16 Mar, among dozens of credential-proxy Show HNs<sup class="cite">[<a href="#ref-5">5</a>; <a href="#ref-8">8</a>]</sup></td><td>An architecture-level choice went all in on OpenShell, and the team picked it up directly: teammates kept tokens outside the sandbox first (PR #123, opened 31 Mar, merged 8 Apr, and ADR 0017, 8 Apr).<sup class="cite">[<a href="#ref-9">9</a>]</sup> My piece: rolling out a teammate's design for an OIDC token mint that replaces stored personal access tokens (PATs) with tokens minted per run (#503, 12 May)<sup class="cite">[<a href="#ref-10">10</a>]</sup></td><td>OpenClaw, the open-source personal agent, adopts OpenShell with the same split, noted 16 Apr: before my build<sup class="cite">[<a href="#ref-3">3</a>]</sup></td></tr>
+        <tr><td>Review agent on every PR</td><td>Anthropic's Code Review research preview, 9 Mar<sup class="cite">[<a href="#ref-11">11</a>]</sup></td><td>Review loop prevention (#388, 23 Apr) and inline comments checked against the diff (#1348, 22 May); my own bench adds several models and posts no low-severity findings<sup class="cite">[<a href="#ref-10">10</a>]</sup></td><td>Code Review reaches GA, 15 Oct<sup class="cite">[<a href="#ref-12">12</a>]</sup></td></tr>
+        <tr><td>The harness</td><td>OpenAI's "Harness engineering", 11 Feb, after Mitchell Hashimoto's post on 5 Feb<sup class="cite">[<a href="#ref-13">13</a>; <a href="#ref-14">14</a>]</sup></td><td>Two generations. First, an agentic automation framework that runs the agent loop itself over model APIs: gitlab-agent-task (25–31 Aug 2025) ran in GitLab CI jobs with MCP tools and several model providers, and cicaddy (8 Feb) open-sourced it. Many teams built frameworks like it then; several big ones have since been archived or replaced, such as Microsoft's AutoGen and OpenAI's Swarm.<sup class="cite">[<a href="#ref-15">15</a>; <a href="#ref-16">16</a>]</sup><sup class="cite">[<a href="#ref-3">3</a>; <a href="#ref-7">7</a>]</sup> Then the field, me included, consolidated on coding-agent CLIs as the runtime, and my harness work moved to the wiring and security hooks around them. In fullsend: an experimental end-to-end agent pipeline on GitHub Actions (#119, 7 Apr), sandbox security hooks (#351, #447 and #564, 23 Apr to 2 May), then runtime-neutral sandbox hooks (ADR 0090 and #6355, 21 Aug), so the same sandbox and hooks serve Claude Code, pi and Codex<sup class="cite">[<a href="#ref-10">10</a>]</sup></td><td>Gartner names the coding-agent harness a 2027 trend, 20 Oct<sup class="cite">[<a href="#ref-17">17</a>]</sup></td></tr>
+        <tr><td>Agents that fix their own PRs</td><td>Claude Code auto-fix, "so that your PR is always green", 26 Mar<sup class="cite">[<a href="#ref-18">18</a>]</sup></td><td>My experimental GitHub Actions MVP (#119, opened 31 Mar, merged 7 Apr) ran the full loop, from issue through triage, code, review and fix to merge, using only workflows and coding-agent CLIs, with its own fix agent and no separate orchestrator.<sup class="cite">[<a href="#ref-10">10</a>]</sup> While the team built the production agents, including a teammate's fix agent (#337, 29 Apr), I focused on sandbox security hooks. For the fix agent I added an org-wide kill switch, per-role on and off switches and a <code>/stop-fix</code> command, so it cannot push unwanted changes to human PRs (#627, 5 May). Later, a timed-out loop iteration ends the run instead of retrying, so a stalled run cannot burn another budget (ADR 0105, 5 Sep).<sup class="cite">[<a href="#ref-1">1</a>]</sup></td><td>Claude Ship's PR Steward, 23 Nov<sup class="cite">[<a href="#ref-19">19</a>]</sup></td></tr>
+        <tr><td>Model routing</td><td>The LLM-router wave: "Everyone is building LLM routers, we deprecated ours", 31 Jul<sup class="cite">[<a href="#ref-20">20</a>]</sup></td><td>Agents routed to runtimes and models by config (#7116, 9 Sep). A design two days later adds a judge that may escalate alone but never downgrade alone; it has not shipped.<sup class="cite">[<a href="#ref-10">10</a>; <a href="#ref-3">3</a>]</sup></td><td>LiteLLM v1.100.1 adaptive router, 10 Sep, which gates only downgrades: the same rule, a day earlier<sup class="cite">[<a href="#ref-21">21</a>]</sup></td></tr>
+        <tr><td>Memory that dreams</td><td>Claude Code's unreleased "auto-dream" spotted, 24 Mar<sup class="cite">[<a href="#ref-22">22</a>]</sup></td><td>First, research on turning review feedback into agent memory (22 Mar), answering a teammate's problem statement on how fullsend's agents could learn from their own work.<sup class="cite">[<a href="#ref-3">3</a>]</sup> Then a weekly pass, not a continuous one: notes are corrected from session history, and a second model gates each change (memory-dream, 26 Nov)<sup class="cite">[<a href="#ref-3">3</a>]</sup></td><td>ChatGPT "Dreaming", 4 Jun: before my build<sup class="cite">[<a href="#ref-23">23</a>]</sup></td></tr>
+      </tbody>
+    </table>
+    </div>
+    <div class="callout"><b>The models did much of the lifting</b>"Coding agents basically didn't work before December and basically work since," Karpathy wrote in February.<sup class="cite">[<a href="#ref-24">24</a>]</sup> The same held for my stack: the harness, the review bench and the memory pass each got better when a new model landed, with little code changed. My part was choosing the practical version, and the limits around it, early.</div>
+    <div class="callout"><b>The team and the architecture did much of the steering</b>Architecture-level choices set the direction, such as going all in on OpenShell and choosing OpenCode. Teammates designed or started key pieces, including the OIDC token mint, the fix agent and the GitHub emulator. Shared infrastructure opened doors: open-weight models reached my bench only once inference gateways rolled out to serve them. And the limits, from security review to data safety and cost, kept the practical version practical. My part was moving fast on what those made possible.</div>
+    <p><b>The fair reading.</b> I built quickly on the signals that fit and missed or skipped others. Agents in CI were early, though not first: Claude Code's GitHub Actions came three months before my GitLab agent. My first harness, a framework that calls model APIs, came before the word "harness" caught on: Hacker News has three "agent harness" stories before 2026, and a steady stream from January, after Anthropic's harness post in late November 2025.<sup class="cite">[<a href="#ref-25">25</a>; <a href="#ref-26">26</a>]</sup> But building one was the common move in 2025, not a lead. One choice may be my own: correcting memory from session history behind a second-model gate. I found no earlier source, but that doesn't prove none exists. The routing rule I first took for mine matches LiteLLM's, released the day before my design.</p>
+  </section>
+
+  <section id="lessons">
+    <h2>What the year taught</h2>
+    <p>These rules each came from a correction, and each is now written into the workspace or its memory.<sup class="cite">[<a href="#ref-3">3</a>]</sup></p>
+    <ul>
+      <li><b>Measure before adding context.</b> Inject memory or context into an agent only when an A/B run beats the baseline without it.</li>
+      <li><b>A model's word is not the check.</b> Verify "addressed" replies and review claims against the code at the PR head.</li>
+      <li><b>Spend human attention on what matters.</b> Agentic reviews never post low findings, and fix rounds chase medium and above.</li>
+      <li><b>Diversity on the bench.</b> Review with several model families; when one is down, the next on the bench steps in, not an ad-hoc pick.</li>
+      <li><b>Decide, don't ask.</b> Once scope is handed over, agents consult a second model and act; they stop only for deletes, security and trust boundaries.</li>
+      <li><b>Agents never delete shared things.</b> They list them for a person to remove.</li>
+      <li><b>Isolate by intent.</b> A main machine plus a workstation was normal long before agents, and it is still a common setup for agent work. Some people scale it to cloud VMs, others to local machines built for CI and agent builds. Whatever the shape, isolation is deliberate and keeps risk contained. The same holds for workspaces: one shared agent base serves separate workspaces, and work that needs more scrutiny gets its own. In my view, many engineers face the same hardening step as their agent work grows.</li>
+      <li><b>Pages for readers.</b> Usage first, structure over prose, sources like a paper, method and sources at the bottom: the rules this page follows.</li>
+    </ul>
+  </section>
+
+  <section id="predictions">
+    <h2>2027: what others predict</h2>
+    <p>Predictions published October to December 2026 by people who build or watch this field, then what X and Reddit are saying. Paraphrases are marked; quotes are exact.</p>
+    <figure class="diagram">
+      <svg class="sv" viewBox="0 0 1000 360" role="img" aria-label="A sunrise over a horizon with six rays labelled with 2027 themes">
+        <g id="sunrise"></g>
+      </svg>
+      <figcaption>Six themes that recur across the long-form, X and Reddit predictions below. Ray length is not a measure.</figcaption>
+    </figure>
+    <h3>Long-form predictions</h3>
+    <div class="quote"><div class="who">Jack Clark, Anthropic co-founder</div>"Next year, uh, it's going to feel like 10 times this year." Expects AI to do to science and robotics what it did to coding.<div class="src">Sky News interview, reported 16 Dec 2026<sup class="cite">[<a href="#ref-27">27</a>]</sup></div></div>
+    <div class="quote"><div class="who">Casey Newton, Platformer</div>"By the end of 2027, at least one frontier lab will report that AI leads the majority of its research."<div class="src">7 predictions for 2027, 17 Dec 2026<sup class="cite">[<a href="#ref-28">28</a>]</sup></div></div>
+    <div class="quote"><div class="who">Gergely Orosz, The Pragmatic Engineer</div>"Cloud coding agents + harnesses will dominate." And: "As engineers, we'll stop reading the code."<div class="src">The state of the tech industry in 2026, 6 Oct 2026<sup class="cite">[<a href="#ref-29">29</a>]</sup></div></div>
+    <div class="quote"><div class="who">a16z, Big Ideas 2027</div>"I expect a new kind of AI Application to emerge: the self-improving harness." A second author argues single agents beat swarms on quality, cost and speed.<div class="src">16 Dec 2026<sup class="cite">[<a href="#ref-30">30</a>]</sup></div></div>
+    <div class="quote"><div class="who">Gartner, top technology trends for 2027</div>Names the AI coding agent harness as a trend: "By late 2026, autonomous coding agents will generate 20% of all public commits."<div class="src">via Network World, 20 Oct 2026<sup class="cite">[<a href="#ref-17">17</a>]</sup></div></div>
+    <div class="quote"><div class="who">Thoughtworks Technology Radar, Vol. 35</div>Paraphrase: as agents produce more, human review and delivery pipelines become the bottleneck; warns against "human in the loop theater".<div class="src">4 Nov 2026<sup class="cite">[<a href="#ref-31">31</a>]</sup></div></div>
+    <div class="quote"><div class="who">Steve Yegge</div>"'I'll have my people talk to your people,' a running gag in the 1980s, will become a reality in 2027." Calls software factories "strong scaffolding for weak models".<div class="src">X, 2 Dec 2026<sup class="cite">[<a href="#ref-32">32</a>]</sup></div></div>
+    <div class="quote"><div class="who">Simon Willison</div>Paraphrase: names speed as the change for 2027. "The one thing I don't think agents have is agency."<div class="src">Lenny's Podcast notes, 29 Nov 2026<sup class="cite">[<a href="#ref-33">33</a>]</sup></div></div>
+    <div class="quote"><div class="who">Ethan Mollick</div>"Dark factories are furthest along in software development."<div class="src">The Organizational AI Gap, 30 Nov 2026<sup class="cite">[<a href="#ref-34">34</a>]</sup></div></div>
+    <p><b>Where they disagree.</b> Yegge expects agents everywhere; a16z expects fewer agents per task. Orosz expects people to stop reading code; Thoughtworks calls rubber-stamp review a failure.</p>
+    <p><b>A caution from this week.</b> On 18 Dec Anthropic said that, as an AI-research safeguard, its next Opus model will block work on LLM pretraining data, tokenizers, model architectures, optimizers and scaling at all model sizes, while noting that some legitimate research will be blocked and that "our internal research models do not have these limits".<sup class="cite">[<a href="#ref-35">35</a>]</sup> The pushback was fast: one count of 374 responses across X, Hacker News and Reddit found 291 against and 8 for,<sup class="cite">[<a href="#ref-36">36</a>]</sup> and under #DeClaude some developers and researchers began cancelling subscriptions, though there are no reliable figures on cancellations.<sup class="cite">[<a href="#ref-37">37</a>]</sup> Whatever the merits, a vendor can narrow what its model will do from one release to the next. In my view, that is why fullsend's multi-runtime support matters: it is a balance, so when one vendor goes to an extreme or pulls the rug, users still have a choice.</p>
+    <h3>On X</h3>
+    <p class="lab">Each post read in full through the fxtwitter mirror; dated 13 Nov to 17 Dec 2026.</p>
+    <div class="quote"><div class="who">Elad Gil</div>A "shift from individual agents or the need to build agentic coordination to default agentic swarms."<div class="src">AI 10X acceleration in 2027, 17 Dec, about 47k likes<sup class="cite">[<a href="#ref-38">38</a>]</sup></div></div>
+    <div class="quote"><div class="who">Obie Fernandez</div>"The agent harness mostly disappears into the model." What matters is a human who does not rubber-stamp: "2027 is the year of the Human Harness".<div class="src">9 Dec<sup class="cite">[<a href="#ref-39">39</a>]</sup></div></div>
+    <div class="quote"><div class="who">Zach Lloyd, Warp</div>"Let agents merge low-risk changes on their own." Coding agents become shared team systems, not personal setups.<div class="src">2 Dec<sup class="cite">[<a href="#ref-40">40</a>]</sup></div></div>
+    <div class="quote"><div class="who">Andrew D'Souza</div>"If 2026 was the year of agents, 2027 will be the year of principals."<div class="src">13 Nov<sup class="cite">[<a href="#ref-41">41</a>]</sup></div></div>
+    <div class="quote"><div class="who">Steve Yegge</div>"Nearly all humans will wind up having to start working with AI employees next year."<div class="src">14 Nov<sup class="cite">[<a href="#ref-42">42</a>]</sup></div></div>
+    <div class="quote"><div class="who">Tomasz Tunguz</div>"Enterprise spending on security tokens overtakes coding-agent tokens by Q4."<div class="src">1 Dec<sup class="cite">[<a href="#ref-43">43</a>]</sup></div></div>
+    <div class="quote"><div class="who">Gergely Orosz</div>"Assume specializations are dead soon": go full stack and build systems on top of LLMs.<div class="src">11 Dec<sup class="cite">[<a href="#ref-44">44</a>]</sup></div></div>
+    <h3>On Reddit</h3>
+    <p class="lab">Scores and comment counts from the arctic-shift archive, which snapshots early; Reddit's own API refused the request.</p>
+    <div class="scroll">
+    <table class="stack">
+      <colgroup><col style="width:30%"><col style="width:14%"><col style="width:56%"></colgroup>
+      <thead><tr><th>Thread</th><th>Size</th><th>What people say</th></tr></thead>
+      <tbody>
+        <tr><td>r/singularity: Jack Clark says 2027 will feel 10x faster<sup class="cite">[<a href="#ref-45">45</a>]</sup></td><td>1,828 points, 1,029 comments</td><td>Most accept the acceleration and talk arms-race fatalism; a minority dismisses the source.</td></tr>
+        <tr><td>r/singularity: "can't imagine where we'll be by the end of 2027"<sup class="cite">[<a href="#ref-46">46</a>]</sup></td><td>1,603 points, 658 comments</td><td>Companies stop hiring rather than lay off. Dissent: "It's gonna end up another no code platform," and cheaper software pays builders less.</td></tr>
+        <tr><td>r/singularity: "Your predictions for 2027?"<sup class="cite">[<a href="#ref-47">47</a>]</sup></td><td>138 points, 209 comments</td><td>Split between "a year of miracles" with self-improving AI and an incident that forces a government halt.</td></tr>
+        <tr><td>r/ClaudeAI: "How meetings will be in 2027"<sup class="cite">[<a href="#ref-48">48</a>]</sup></td><td>5,737 points, 137 comments</td><td>A meme about agents attending meetings for people; top reply: "You have always been the bottleneck."</td></tr>
+        <tr><td>r/ClaudeCode: "a year of AI assisted development today is worth a month in 2027?"<sup class="cite">[<a href="#ref-49">49</a>]</sup></td><td>94 points, 49 comments</td><td>Top reply: "there is no guarantee of continued progress"; unreviewed output "produces its own set of problems."</td></tr>
+        <tr><td>r/ExperiencedDevs: "NextGen SWE is depressing"<sup class="cite">[<a href="#ref-50">50</a>]</sup></td><td>1,277 points, 437 comments</td><td>The practitioners' dissent: mastery is being commoditised, and people spend months cleaning up AI-made mock-ups.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p><b>Read across all three sources.</b> Two predictions show up everywhere: agents working in teams and talking to each other's agents, and human attention as the scarce resource. The open fight is whether the harness becomes the product (Gartner, Orosz, a16z) or disappears into the model (Fernandez, Yegge). The quietest signal so far is security overtaking coding as the use agents spend the most tokens on.</p>
+  </section>
+
+  <section id="bets">
+    <h2>2027: where my work points</h2>
+    <p>My view, not a forecast with evidence. Four bets follow the themes and the caution above; two (cloud agents and identity) come from my own work. Each maps to something already under way.</p>
+    <div class="scroll">
+    <table class="stack">
+      <colgroup><col style="width:28%"><col style="width:36%"><col style="width:36%"></colgroup>
+      <thead><tr><th>Theme</th><th>Already built or filed</th><th>Next step</th></tr></thead>
+      <tbody>
+        <tr><td>Harness: product or absorbed?</td><td>fullsend runs agents in sandboxes on every PR, across Claude Code, pi, Codex and OpenCode</td><td>Keep the harness thin and portable, so better models absorb it without a rewrite</td></tr>
+        <tr><td>Human attention is scarce</td><td>Multi-model review bench; no low findings posted; behaviour tests on an emulator</td><td>Policy-based approvals, so a human signs off on intent rather than on each diff</td></tr>
+        <tr><td>Self-improving loops</td><td>My research since March on turning review feedback into agent memory, then the memory-dream tool and a session index of past agent runs</td><td>Gate every self-change behind an A/B run against the baseline and a re-run on held-out tasks</td></tr>
+        <tr><td>Agents in the cloud, driven from anywhere</td><td>Remote stack for phone access; self-controlled agent hosts</td><td>Durable workspaces that survive restarts and move between hosts</td></tr>
+        <tr><td>Vendor policy risk</td><td>fullsend runs on Claude Code, pi, Codex (opt-in) and OpenCode; open-weight models through shared inference gateways</td><td>Keep each agent able to run on a second runtime and an open-weight model, so a policy change means a config switch, not a rewrite</td></tr>
+        <tr><td>Identity and metering</td><td>Inference gateway, workload identity, LLM metering field guides</td><td>A short-lived, scoped token per agent run, and cost per merged change as the headline number</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </section>
+
+  <section id="survive">
+    <h2>How I survive a faster, wilder 2027</h2>
+    <div class="callout"><b>The short answer</b>Stop competing with the agents on speed. Move up from operator to principal: own the intent, the taste, the trust boundaries and the final sign-off, and let the bench, my review and coding agents, own throughput. Then guard the one resource that does not scale, my attention, as hard as I guard credentials.</div>
+    <p>This is my plan, not a forecast. The predictions above point to seven shifts for engineers; the map shows each one and how far I have moved, and the moves below set out how I close the gaps.</p>
+    <figure class="diagram">
+      <svg class="sv" viewBox="0 0 1000 518" role="img" aria-label="Seven shifts the 2027 predictions ask of engineers, each from an old way of working to a new one, with who calls for it and how far along I am">
+        <text class="d" x="20" y="22">The shift they ask for</text><text class="d" x="420" y="22">Who says so</text><text class="d" x="712" y="22">Where I stand</text>
+        <circle cx="566" cy="46" r="5" fill="var(--hot)"/><circle cx="580" cy="46" r="5" fill="var(--hot)"/><circle cx="594" cy="46" r="5" fill="var(--hot)"/><text class="d" x="606" y="50">in place</text>
+        <circle cx="676" cy="46" r="5" fill="var(--hot)"/><circle cx="690" cy="46" r="5" fill="var(--hot)"/><circle cx="704" cy="46" r="5" fill="var(--panel)" stroke="var(--hot)" stroke-width="1.5"/><text class="d" x="716" y="50">under way</text>
+        <circle cx="792" cy="46" r="5" fill="var(--hot)"/><circle cx="806" cy="46" r="5" fill="var(--panel)" stroke="var(--hot)" stroke-width="1.5"/><circle cx="820" cy="46" r="5" fill="var(--panel)" stroke="var(--hot)" stroke-width="1.5"/><text class="d" x="832" y="50">barely started</text>
+        <line x1="20" y1="74" x2="980" y2="74" class="guide"/>
+        <rect x="20" y="88" width="130" height="32" rx="16" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.5"/><text class="d" x="85" y="108" text-anchor="middle" style="fill:var(--ink)">Operator</text>
+        <path d="M156 104 L186 104" stroke="var(--ink)" stroke-width="2"/><path d="M180 98 L188 104 L180 110" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="194" y="88" width="206" height="32" rx="16" fill="var(--hot)"/><text class="t" x="297" y="109" text-anchor="middle" style="fill:#fff">Principal</text>
+        <text class="d" x="420" y="100">D'Souza: the year of principals</text><text class="d" x="420" y="117">Fernandez: the Human Harness</text>
+        <circle cx="718" cy="91" r="5" fill="var(--hot)"/><circle cx="732" cy="91" r="5" fill="var(--hot)"/><circle cx="746" cy="91" r="5" fill="var(--panel)" stroke="var(--hot)" stroke-width="1.5"/><text class="d" x="760" y="95">I hold merge approval</text><text class="d" x="712" y="114">next: sign off on policy</text>
+        <line x1="20" y1="136" x2="980" y2="136" class="guide"/>
+        <rect x="20" y="150" width="130" height="32" rx="16" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.5"/><text class="d" x="85" y="170" text-anchor="middle" style="fill:var(--ink)">Read every diff</text>
+        <path d="M156 166 L186 166" stroke="var(--ink)" stroke-width="2"/><path d="M180 160 L188 166 L180 172" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="194" y="150" width="206" height="32" rx="16" fill="var(--hot)"/><text class="t" x="297" y="171" text-anchor="middle" style="fill:#fff">Judge outcomes, no theater</text>
+        <text class="d" x="420" y="162">Orosz: we stop reading code</text><text class="d" x="420" y="179">Thoughtworks: no human-in-the-loop theater</text>
+        <circle cx="718" cy="153" r="5" fill="var(--hot)"/><circle cx="732" cy="153" r="5" fill="var(--hot)"/><circle cx="746" cy="153" r="5" fill="var(--panel)" stroke="var(--hot)" stroke-width="1.5"/><text class="d" x="760" y="157">1,188 PRs reviewed by agents</text><text class="d" x="712" y="176">under my identity; next: the agent's own</text>
+        <line x1="20" y1="198" x2="980" y2="198" class="guide"/>
+        <rect x="20" y="212" width="130" height="32" rx="16" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.5"/><text class="d" x="85" y="232" text-anchor="middle" style="fill:var(--ink)">Local sessions</text>
+        <path d="M156 228 L186 228" stroke="var(--ink)" stroke-width="2"/><path d="M180 222 L188 228 L180 234" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="194" y="212" width="206" height="32" rx="16" fill="var(--hot)"/><text class="t" x="297" y="233" text-anchor="middle" style="fill:#fff">Always-on cloud agents</text>
+        <text class="d" x="420" y="224">Orosz: cloud agents + harnesses dominate</text><text class="d" x="420" y="241">Mollick: dark factories lead in software</text>
+        <circle cx="718" cy="215" r="5" fill="var(--hot)"/><circle cx="732" cy="215" r="5" fill="var(--hot)"/><circle cx="746" cy="215" r="5" fill="var(--panel)" stroke="var(--hot)" stroke-width="1.5"/><text class="d" x="760" y="219">wanted 6+ months; one step away</text><text class="d" x="712" y="238">held by connector and data safety, cost</text>
+        <line x1="20" y1="260" x2="980" y2="260" class="guide"/>
+        <rect x="20" y="274" width="130" height="32" rx="16" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.5"/><text class="d" x="85" y="294" text-anchor="middle" style="fill:var(--ink)">Personal setup</text>
+        <path d="M156 290 L186 290" stroke="var(--ink)" stroke-width="2"/><path d="M180 284 L188 290 L180 296" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="194" y="274" width="206" height="32" rx="16" fill="var(--hot)"/><text class="t" x="297" y="295" text-anchor="middle" style="fill:#fff">Shared team system</text>
+        <text class="d" x="420" y="286">Lloyd: shared team systems,</text><text class="d" x="420" y="303">not personal setups</text>
+        <circle cx="718" cy="277" r="5" fill="var(--hot)"/><circle cx="732" cy="277" r="5" fill="var(--hot)"/><circle cx="746" cy="277" r="5" fill="var(--panel)" stroke="var(--hot)" stroke-width="1.5"/><text class="d" x="760" y="281">fullsend is shared</text><text class="d" x="712" y="300">my bench is still mine</text>
+        <line x1="20" y1="322" x2="980" y2="322" class="guide"/>
+        <rect x="20" y="336" width="130" height="32" rx="16" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.5"/><text class="d" x="85" y="356" text-anchor="middle" style="fill:var(--ink)">Specialist</text>
+        <path d="M156 352 L186 352" stroke="var(--ink)" stroke-width="2"/><path d="M180 346 L188 352 L180 358" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="194" y="336" width="206" height="32" rx="16" fill="var(--hot)"/><text class="t" x="297" y="357" text-anchor="middle" style="fill:#fff">Builds systems on LLMs</text>
+        <text class="d" x="420" y="348">Orosz: assume specializations are dead;</text><text class="d" x="420" y="365">go full stack, build on LLMs</text>
+        <circle cx="718" cy="339" r="5" fill="var(--hot)"/><circle cx="732" cy="339" r="5" fill="var(--hot)"/><circle cx="746" cy="339" r="5" fill="var(--hot)"/><text class="d" x="760" y="343">harness, agents, gateways, CI</text><text class="d" x="712" y="362">engineering craft, amplified by LLMs</text>
+        <line x1="20" y1="384" x2="980" y2="384" class="guide"/>
+        <rect x="20" y="398" width="130" height="32" rx="16" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.5"/><text class="d" x="85" y="418" text-anchor="middle" style="fill:var(--ink)">Ship faster</text>
+        <path d="M156 414 L186 414" stroke="var(--ink)" stroke-width="2"/><path d="M180 408 L188 414 L180 420" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="194" y="398" width="206" height="32" rx="16" fill="var(--hot)"/><text class="t" x="297" y="419" text-anchor="middle" style="fill:#fff">Hold the trust boundary</text>
+        <text class="d" x="420" y="410">Tunguz: security tokens overtake</text><text class="d" x="420" y="427">coding-agent tokens by Q4</text>
+        <circle cx="718" cy="401" r="5" fill="var(--hot)"/><circle cx="732" cy="401" r="5" fill="var(--hot)"/><circle cx="746" cy="401" r="5" fill="var(--panel)" stroke="var(--hot)" stroke-width="1.5"/><text class="d" x="760" y="405">hooks, private-first findings</text><text class="d" x="712" y="424">next: short-lived token per run</text>
+        <line x1="20" y1="446" x2="980" y2="446" class="guide"/>
+        <rect x="20" y="460" width="130" height="32" rx="16" fill="var(--panel)" stroke="var(--muted)" stroke-width="1.5"/><text class="d" x="85" y="480" text-anchor="middle" style="fill:var(--ink)">More output</text>
+        <path d="M156 476 L186 476" stroke="var(--ink)" stroke-width="2"/><path d="M180 470 L188 476 L180 482" fill="none" stroke="var(--ink)" stroke-width="2"/>
+        <rect x="194" y="460" width="206" height="32" rx="16" fill="var(--hot)"/><text class="t" x="297" y="481" text-anchor="middle" style="fill:#fff">Own the agency and pace</text>
+        <text class="d" x="420" y="472">Willison: agents lack agency</text><text class="d" x="420" y="489">Reddit: you have always been the bottleneck</text>
+        <circle cx="718" cy="463" r="5" fill="var(--hot)"/><circle cx="732" cy="463" r="5" fill="var(--hot)"/><circle cx="746" cy="463" r="5" fill="var(--panel)" stroke="var(--hot)" stroke-width="1.5"/><text class="d" x="760" y="467">limits set in Q4; team ramping</text><text class="d" x="712" y="486">next: hard daily stop, shared pace</text>
+      </svg>
+      <figcaption>Voices come from the predictions section; the status dots are my own judgment, not a measure. The note on the Specialist row echoes a recurring argument: AI amplifies a team's existing strengths and weaknesses,<sup class="cite">[<a href="#ref-51">51</a>]</sup> and practices such as tests, linters and CI pay off by helping agents check and correct their own work.<sup class="cite">[<a href="#ref-52">52</a>; <a href="#ref-53">53</a>]</sup> The dissent, that progress is not guaranteed and that unreviewed output makes its own problems, is why move 5 measures before believing.<sup class="cite">[<a href="#ref-41">41</a>; <a href="#ref-39">39</a>; <a href="#ref-29">29</a>; <a href="#ref-31">31</a>; <a href="#ref-34">34</a>; <a href="#ref-40">40</a>; <a href="#ref-44">44</a>; <a href="#ref-43">43</a>; <a href="#ref-33">33</a>; <a href="#ref-48">48</a>; <a href="#ref-49">49</a>]</sup></figcaption>
+    </figure>
+    <h3>Seven moves</h3>
+    <div class="moves">
+      <div class="move"><b>1. Be the principal, not the operator.</b><p>If agents start merging low-risk changes on their own, as some predict,<sup class="cite">[<a href="#ref-40">40</a>]</sup> the value moves to the accountable human behind them.<sup class="cite">[<a href="#ref-41">41</a>; <a href="#ref-39">39</a>]</sup> <i>Practice:</i> write intent and acceptance criteria, and sign off on policy, not on each diff. Today I still approve each merge myself; moving that gate to policy is the next step.</p></div>
+      <div class="move"><b>2. Budget attention like money.</b><p>My review agents handled 1,188 pull requests this year, all posted under my GitHub identity.<sup class="cite">[<a href="#ref-2">2</a>]</sup> My identity stands behind each one, and that doesn't scale to 10 times more agent output. Now my PR sweep (an automated agent pass over PRs waiting on me) runs in its own session. I check in only to ask for the list ready to approve. Once I approve, the session verifies, validates and merges most of them; only a small set has not converged or needs my check. Design work, such as ADRs, is still the gate that takes most of my attention. <i>Practice:</i> a daily cap on decisions, spent on design gates first; the bench, with tests and challenger models, judges the routine; I read pages, not threads.</p></div>
+      <div class="move"><b>3. Keep the harness thin and portable.</b><p>Some predictions say the harness disappears into the model.<sup class="cite">[<a href="#ref-39">39</a>; <a href="#ref-32">32</a>]</sup> <i>Practice:</i> config, hooks and agent definitions ported to each runtime over custom code, and runtime-neutral contracts like the shared hooks design, so a model jump costs a day, not a rewrite. Run one swap drill a month.</p></div>
+      <div class="move"><b>4. Filter signals; don't chase them.</b><p>Ideas surface faster than anyone can check; I read some and missed others. Most of what I built followed a public signal, and my edge was turning it into a practical version quickly; with CI agents, my GitLab build ran nearly six months before the February 2026 wave. <i>Practice:</i> one agent-made signal page a week from X, Reddit and release notes; act only on what changes my roadmap.</p></div>
+      <div class="move"><b>5. Measure before believing.</b><p>The year's lessons: a model's own claim is not the check, and context goes in only when it beats a baseline. <i>Practice:</i> every new model, tool or memory layer gets a small A/B against the current setup before it joins the bench.</p></div>
+      <div class="move"><b>6. Hold the trust boundary as speed rises.</b><p>Security may overtake coding in agent token spend,<sup class="cite">[<a href="#ref-43">43</a>]</sup> and rubber-stamp review is the failure Thoughtworks names.<sup class="cite">[<a href="#ref-31">31</a>]</sup> <i>Practice:</i> agents never delete, findings stay private first, and every new role counts as a trust-boundary change.</p></div>
+      <div class="move"><b>7. Run the agents at night, not myself.</b><p>Even the people building this say slow down and sleep.<sup class="cite">[<a href="#ref-27">27</a>; <a href="#ref-45">45</a>]</sup> I started setting limits this quarter as the team ramps up, and for my own balance. <i>Practice:</i> a hard stop each day; long jobs run overnight on an always-on cloud agent and leave a summary page for the morning.</p></div>
+    </div>
+    <h3>A weekly rhythm</h3>
+    <div class="rhythm">
+      <div><b>Monday</b><span>Read one signal page; pick at most two things to act on.</span></div>
+      <div><b>Every day</b><span>Spend the decision budget; the agents and the advisor model take the rest.</span></div>
+      <div><b>Friday</b><span>Run the memory correction pass; review what memory changed.</span></div>
+      <div><b>Monthly</b><span>Swap one model or runtime in a drill; keep what beats the baseline.</span></div>
+    </div>
+    <h3>Warning signs</h3>
+    <ul>
+      <li>I'm reading diffs line by line again, instead of policies and results.</li>
+      <li>I'm scrolling X or Reddit raw instead of reading the weekly page.</li>
+      <li>A new model means rebuilding the harness rather than changing config.</li>
+      <li>I'm holding more open threads in my head than on a page.</li>
+    </ul>
+  </section>
+
+
+  <section id="related">
+    <h2>References</h2>
+    <ol class="refs">
+      <li id="ref-1">fullsend-ai/fullsend git history, <code>origin/main</code> fetched 2026-12-19: author histogram, ADR and component first-add dates (<code>docs/ADRs/0017*</code>, <code>0025*</code>, <code>docs/agents/review.md</code>, <code>internal/harness</code>). <a href="https://github.com/fullsend-ai/fullsend">Repository</a>.</li>
+      <li id="ref-2">GitHub search over org fullsend-ai, run 2026-12-19 through GraphQL <code>issueCount</code>: <a href="https://github.com/search?q=org%3Afullsend-ai+is%3Apublic+is%3Apr+author%3Awaynesun09+is%3Amerged+merged%3A2026-01-01..2026-12-31&amp;type=pullrequests">merged PRs</a>, <a href="https://github.com/search?q=org%3Afullsend-ai+is%3Apublic+is%3Apr+reviewed-by%3Awaynesun09+-author%3Awaynesun09+created%3A2026-01-01..2026-12-31&amp;type=pullrequests">reviewed PRs</a>, <a href="https://github.com/search?q=org%3Afullsend-ai+is%3Apublic+is%3Aissue+author%3Awaynesun09+created%3A2026-01-01..2026-12-31&amp;type=issues">issues</a>; releases from <code>gh release list -R fullsend-ai/fullsend</code>.</li>
+      <li id="ref-3">Private notes and local tools, not public: my research notes, my workspace and agent-base history, the gitlab-agent-task history (first commit 2025-08-25), and a local index of my agent sessions, read 2026-12-19.</li>
+      <li id="ref-4">Anthropic, "Introducing Claude 4", 2025-05-22: Claude Code on GitHub Actions in beta. <a href="https://www.anthropic.com/news/claude-4">Link</a>.</li>
+      <li id="ref-5">GitHub Next, "Agentic Workflows" project page, first published August 2025 (github/gh-aw repository created 2025-08-12); technical preview 2026-02-13. <a href="https://githubnext.com/projects/agentic-workflows/">Link</a>.</li>
+      <li id="ref-6">Hacker News, "GitHub Agentic Workflows", 2026-02-08, 302 points. <a href="https://news.ycombinator.com/item?id=46934107">Link</a>.</li>
+      <li id="ref-7">cicaddy repository, first commit 2026-02-08; first PyPI release 0.1.0 on 2026-02-20. <a href="https://github.com/waynesun09/cicaddy">Repository</a>, <a href="https://pypi.org/project/cicaddy/">PyPI</a>.</li>
+      <li id="ref-8">NVIDIA OpenShell repository, public 2026-03-16 (first Hacker News post that day). <a href="https://github.com/NVIDIA/OpenShell">Link</a>.</li>
+      <li id="ref-9">fullsend-ai/fullsend PR #123, "Experiment triage subagents and openshell", opened 2026-03-31, merged 2026-04-08. <a href="https://github.com/fullsend-ai/fullsend/pull/123">Link</a>.</li>
+      <li id="ref-10">fullsend-ai/fullsend pull requests by waynesun09: <a href="https://github.com/fullsend-ai/fullsend/pull/119">#119</a> (opened 2026-03-31, merged 2026-04-07), <a href="https://github.com/fullsend-ai/fullsend/pull/351">#351</a> (2026-04-23), <a href="https://github.com/fullsend-ai/fullsend/pull/388">#388</a> (2026-04-23), <a href="https://github.com/fullsend-ai/fullsend/pull/447">#447</a> (2026-04-27), <a href="https://github.com/fullsend-ai/fullsend/pull/564">#564</a> (2026-05-02), <a href="https://github.com/fullsend-ai/fullsend/pull/627">#627</a> (2026-05-05), <a href="https://github.com/fullsend-ai/fullsend/pull/503">#503</a> (2026-05-12), <a href="https://github.com/fullsend-ai/fullsend/pull/1348">#1348</a> (2026-05-22), <a href="https://github.com/fullsend-ai/fullsend/pull/6355">#6355</a> (2026-08-21), <a href="https://github.com/fullsend-ai/fullsend/pull/7116">#7116</a> (2026-09-09).</li>
+      <li id="ref-11">Claude (@claudeai), Code Review research preview, X, 2026-03-09. <a href="https://x.com/claudeai/status/2031088175456903667">Link</a>.</li>
+      <li id="ref-12">Anthropic, "Code Review is now generally available", 2026-10-15. <a href="https://claude.com/resources/articles/code-review-is-now-generally-available">Link</a>.</li>
+      <li id="ref-13">OpenAI, "Harness engineering: leveraging Codex in an agent-first world", 2026-02-11. <a href="https://openai.com/index/harness-engineering/">Link</a>.</li>
+      <li id="ref-14">Mitchell Hashimoto, "My AI Adoption Journey", 2026-02-05. <a href="https://mitchellh.com/writing/my-ai-adoption-journey">Link</a>.</li>
+      <li id="ref-15">microsoft/autogen README, read 2026-12-19: the repository is archived and points new users to Microsoft Agent Framework. <a href="https://github.com/microsoft/autogen">Link</a>.</li>
+      <li id="ref-16">openai/swarm README, read 2026-12-19: "Swarm is now replaced by the OpenAI Agents SDK". <a href="https://github.com/openai/swarm">Link</a>.</li>
+      <li id="ref-17">Network World, "Gartner's top tech trends for 2027 expand and constrain AI capabilities", 2026-10-20. <a href="https://www.networkworld.com/article/4238030/gartners-top-tech-trends-for-2027-expand-and-constrain-ai-capabilities.html">Link</a>. Gartner's own release returned 403.</li>
+      <li id="ref-18">Noah Zweben (@noahzweben), Claude Code auto-fix, X, 2026-03-26. <a href="https://x.com/noahzweben/status/2037219115002405076">Link</a>.</li>
+      <li id="ref-19">Anthropic, "Introducing Claude Ship", 2026-11-23. <a href="https://claude.com/resources/articles/introducing-claude-ship">Link</a>.</li>
+      <li id="ref-20">Manifest, "Everyone is building LLM routers, we deprecated ours", 2026-07-31 (132 points on Hacker News). <a href="https://manifest.build/blog/why-we-deprecated-our-llm-router/">Link</a>.</li>
+      <li id="ref-21">BerriAI, LiteLLM release v1.100.1, 2026-09-10. <a href="https://github.com/BerriAI/litellm/releases/tag/v1.100.1">Link</a>.</li>
+      <li id="ref-22">Jeremy Nguyen (@JeremyNguyenPhD), on Claude Code's unreleased auto-dream, X, 2026-03-24. <a href="https://x.com/JeremyNguyenPhD/status/2036279335221645345">Link</a>.</li>
+      <li id="ref-23">OpenAI, "Dreaming: Better memory for a more helpful ChatGPT", 2026-06-04. <a href="https://openai.com/index/chatgpt-memory-dreaming/">Link</a>.</li>
+      <li id="ref-24">Andrej Karpathy (@karpathy), X, 2026-02-25. <a href="https://x.com/karpathy/status/2026731645169185220">Link</a>.</li>
+      <li id="ref-25">Anthropic Engineering, "Effective harnesses for long-running agents", 2025-11-26; 125 points on Hacker News, 2025-11-28. <a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">Link</a>.</li>
+      <li id="ref-26">Hacker News stories matching "agent harness" (Algolia search, run 2026-12-19): three before 2026, then a steady stream from January 2026, starting with "Show HN: Gambit" on 2026-01-16. <a href="https://hn.algolia.com/?query=%22agent%20harness%22&amp;type=story">Search</a>.</li>
+      <li id="ref-27">Investing.com, "Get some sleep over Christmas, Anthropic cofounder warns as AI accelerates", 2026-12-16. <a href="https://www.investing.com/news/stock-market-news/get-some-sleep-over-christmas-anthropic-cofounder-warns-as-ai-accelerates-5090696">Link</a>.</li>
+      <li id="ref-28">Casey Newton, Platformer, "7 predictions for 2027", 2026-12-17. <a href="https://www.platformer.news/7-predictions-for-2027/">Link</a>.</li>
+      <li id="ref-29">Gergely Orosz, The Pragmatic Engineer, "The state of the tech industry in 2026", 2026-10-06. <a href="https://newsletter.pragmaticengineer.com/p/the-state-of-the-tech-industry-in">Link</a>.</li>
+      <li id="ref-30">a16z, "Big Ideas 2027: Part 1", 2026-12-16. <a href="https://a16z.com/newsletter/big-ideas-2027-part-1/">Link</a>.</li>
+      <li id="ref-31">Thoughtworks, Technology Radar Vol. 35 press release, 2026-11-04. <a href="https://www.prnewswire.co.uk/news-releases/as-ai-agents-scale-thoughtworks-technology-radar-highlights-the-need-for-stronger-controls-302928416.html">Link</a>.</li>
+      <li id="ref-32">Steve Yegge (@Steve_Yegge), X post, 2026-12-02. <a href="https://x.com/Steve_Yegge/status/2127977854944288923">Link</a>. Read in full through the fxtwitter mirror.</li>
+      <li id="ref-33">Simon Willison, notes on Lenny's Podcast "Coding is solved—now what do we do?", 2026-11-29. <a href="https://simonwillison.net/2026/Nov/29/lennys-podcast/">Link</a>.</li>
+      <li id="ref-34">Ethan Mollick, One Useful Thing, "The Organizational AI Gap", 2026-11-30. <a href="https://www.oneusefulthing.org/p/the-organizational-ai-gap">Link</a>.</li>
+      <li id="ref-35">Sam McCandlish (Anthropic), "Expanding our safeguards on AI research", 2026-12-18. <a href="https://www.anthropic.com/news/expanding-safeguards-ai-research">Link</a>.</li>
+      <li id="ref-36">Anthony Ha, TechCrunch, "Is Anthropic restricting AI research for safety — or to 'kneecap' its competitors?", 2026-12-19, citing Tejas Kumar's count. <a href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/">Link</a>.</li>
+      <li id="ref-37">Jakob Steinschaden, Trending Topics, "#DeClaude: Anthropic Restricts AI Research, and the Community Revolts", 2026-12-20. <a href="https://www.trendingtopics.eu/declaude-anthropic-ai-research-backlash/">Link</a>.</li>
+      <li id="ref-38">Elad Gil (@eladgil), "AI 10X acceleration in 2027", X, 2026-12-17. <a href="https://x.com/eladgil/status/2133665154470683001">Link</a>.</li>
+      <li id="ref-39">Obie Fernandez (@obie), "2027 is the year of the Human Harness", X, 2026-12-09. <a href="https://x.com/obie/status/2130727402015735848">Link</a>.</li>
+      <li id="ref-40">Zach Lloyd (@zachlloydtweets), X article on the hard problems for 2027, 2026-12-02. <a href="https://x.com/zachlloydtweets/status/2128190678521860411">Link</a>.</li>
+      <li id="ref-41">Andrew D'Souza (@andrewdsouza), X, 2026-11-13. <a href="https://x.com/andrewdsouza/status/2121305381515456998">Link</a>.</li>
+      <li id="ref-42">Steve Yegge (@Steve_Yegge), X, 2026-11-14. <a href="https://x.com/Steve_Yegge/status/2121671447810888185">Link</a>.</li>
+      <li id="ref-43">Tomasz Tunguz (@ttunguz), X, 2026-12-01. <a href="https://x.com/ttunguz/status/2127831311427801301">Link</a>.</li>
+      <li id="ref-44">Gergely Orosz (@GergelyOrosz), X, 2026-12-11. <a href="https://x.com/GergelyOrosz/status/2131504771890647465">Link</a>.</li>
+      <li id="ref-45">r/singularity, Jack Clark "get some sleep" thread, 2026-12-15. <a href="https://www.reddit.com/r/singularity/comments/1ylqmwi/">Link</a>.</li>
+      <li id="ref-46">r/singularity, "If AI is already creating this much leverage in 2026…", 2026-12-06. <a href="https://www.reddit.com/r/singularity/comments/1ye7hxf/">Link</a>.</li>
+      <li id="ref-47">r/singularity, "Your predictions for 2027?", 2026-12-14. <a href="https://www.reddit.com/r/singularity/comments/1ykt4ff/">Link</a>.</li>
+      <li id="ref-48">r/ClaudeAI, "How meetings will be in 2027:", 2026-11-16. <a href="https://www.reddit.com/r/ClaudeAI/comments/1xxptvv/">Link</a>.</li>
+      <li id="ref-49">r/ClaudeCode, "What if a year of AI assisted development today is worth a month in 2027?", 2026-11-19. <a href="https://www.reddit.com/r/ClaudeCode/comments/1y0hish/">Link</a>.</li>
+      <li id="ref-50">r/ExperiencedDevs, "NextGen SWE is depressing", 2026-12-16. <a href="https://www.reddit.com/r/ExperiencedDevs/comments/1ym18r1/">Link</a>.</li>
+      <li id="ref-51">DORA (Google Cloud), "State of AI-assisted Software Development 2025": "AI's primary role is as an amplifier, magnifying an organization’s existing strengths and weaknesses." <a href="https://dora.dev/research/2025/dora-report/">Link</a>.</li>
+      <li id="ref-52">Simon Willison, "Vibe engineering", 2025-10-07: "LLMs actively reward existing top tier software engineering practices." <a href="https://simonwillison.net/2025/Oct/7/vibe-engineering/">Link</a>.</li>
+      <li id="ref-53">Birgitta Böckeler, "Harness engineering for coding agent users", martinfowler.com, 2026-04-02: guides steer the agent before it acts; sensors such as tests, linters and type checkers help it self-correct. <a href="https://martinfowler.com/articles/harness-engineering.html">Link</a>.</li>
+    </ol>
+  </section>
+</main>
+</div>
+
+<script>
+{
+  /* ---------- Hero: activity range ---------- */
+  const NS = 'http://www.w3.org/2000/svg';
+  const el = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (text != null) e.textContent = text; return e; };
+  const months = ['Nov','Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const series = [
+    { name: 'fullsend', color: 'var(--r1)', v: [0,0,0,0,6,128,422,104,105,255,306,504,332,163], op: 1 },
+    { name: 'research notes', color: 'var(--r2)', v: [13,7,10,26,110,85,100,29,65,71,3,26,28,140], op: .92 },
+    { name: 'workspace', color: 'var(--r3)', v: [0,0,0,0,0,0,0,0,33,114,251,161,213,33], op: .95 },
+    { name: 'agent base', color: 'var(--r4)', v: [0,0,0,0,0,0,0,0,15,91,40,44,88,14], op: .97 }
+  ];
+  const W = 1200, base = 420, top = 120, x0 = 40, x1 = 1000;
+  const max = 520, xs = i => x0 + (x1 - x0) * i / (months.length - 1), ys = v => base - (base - top) * v / max;
+  const smooth = pts => {
+    let d = 'M' + pts[0][0] + ' ' + pts[0][1];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+      const c1 = [p1[0] + (p2[0] - p0[0]) / 6, Math.min(base, p1[1] + (p2[1] - p0[1]) / 6)];
+      const c2 = [p2[0] - (p3[0] - p1[0]) / 6, Math.min(base, p2[1] - (p3[1] - p1[1]) / 6)];
+      d += ' C' + c1.map(Math.round).join(' ') + ' ' + c2.map(Math.round).join(' ') + ' ' + p2.map(Math.round).join(' ');
+    }
+    return d;
+  };
+  const sun = document.getElementById('range-sun');
+  if (sun) {
+    for (let i = 0; i < 9; i++) {
+      const a = Math.PI * (1 + i / 8);
+      sun.appendChild(el('line', { x1: 1105 + Math.cos(a) * 70, y1: base + Math.sin(a) * 70, x2: 1105 + Math.cos(a) * 112, y2: base + Math.sin(a) * 112, stroke: 'var(--r3)', 'stroke-width': 4, 'stroke-linecap': 'round' }));
+    }
+    sun.appendChild(el('circle', { cx: 1105, cy: base, r: 58, fill: 'url(#g-sun)' }));
+    sun.appendChild(el('text', { x: 1105, y: base - 14, 'text-anchor': 'middle', class: 'h', fill: '#fff', style: 'fill:#fff' }, '2027'));
+  }
+  const ridges = document.getElementById('range-ridges');
+  if (ridges) {
+    series.forEach((s, k) => {
+      const pts = s.v.map((v, i) => [xs(i), ys(v)]);
+      ridges.appendChild(el('path', { d: smooth(pts) + ' L' + x1 + ' ' + base + ' L' + x0 + ' ' + base + ' Z', fill: s.color, 'fill-opacity': s.op }));
+      ridges.appendChild(el('path', { d: smooth(pts), fill: 'none', stroke: 'var(--bg)', 'stroke-width': 1.5, 'stroke-opacity': .7 }));
+    });
+    ridges.appendChild(el('rect', { x: 0, y: base, width: W, height: 50, fill: 'var(--ground)' }));
+    /* labels for each ridge, at its peak, placed in clear sky */
+    /* label, month index, y, fill: placed inside each ridge where it is widest */
+    const tags = [ ['fullsend · my commits', 11, 255, '#fff'], ['research notes', 4, 300, ''], ['workspace', 10, 320, '#2B2522'], ['agent base', 12, 400, '#fff'] ];
+    tags.forEach(([t, i, y, c]) => {
+      ridges.appendChild(el('text', { x: xs(i), y, 'text-anchor': 'middle', class: 't', style: c ? 'fill:' + c : '' }, t));
+    });
+  }
+  const flags = document.getElementById('range-flags');
+  if (flags) {
+    const f = [
+      [0.4, 'First sub-agents', 60], [4.15, 'fullsend repo opens', 60], [6.2, 'review-squad', 92],
+      [8.8, 'Shared base split out', 60], [10, 'Workspace peak', 92], [12.8, 'memory-dream', 60]
+    ];
+    f.forEach(([i, t, y]) => {
+      const x = xs(i);
+      flags.appendChild(el('line', { x1: x, y1: y + 6, x2: x, y2: base, stroke: 'var(--ink)', 'stroke-width': 1.2, 'stroke-dasharray': '3 4', 'stroke-opacity': .55 }));
+      flags.appendChild(el('path', { d: `M${x} ${y - 14} L${x + 16} ${y - 8} L${x} ${y - 2} Z`, fill: 'var(--hot)' }));
+      flags.appendChild(el('circle', { cx: x, cy: y + 6, r: 4, fill: 'var(--ink)' }));
+      flags.appendChild(el('text', { x: x + 20, y: y - 3, class: 't' }, t));
+    });
+  }
+  const axis = document.getElementById('range-axis');
+  if (axis) {
+    months.forEach((m, i) => axis.appendChild(el('text', { x: xs(i), y: base + 30, 'text-anchor': 'middle', class: 'd', style: 'fill:#F4ECE6;font-weight:600' }, m + (i === 0 ? ' 25' : i === 2 ? ' 26' : ''))));
+  }
+
+  /* ---------- fullsend themes: month bars ---------- */
+  const gantt = document.getElementById('gantt');
+  if (gantt) {
+    const ms = ['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const L = 300, cw = (915 - L) / ms.length, rh = 40, y0 = 40;
+    ms.forEach((m, i) => {
+      gantt.appendChild(el('text', { x: L + cw * i + cw / 2, y: 20, 'text-anchor': 'middle', class: 'd' }, m));
+      gantt.appendChild(el('line', { x1: L + cw * i, y1: 28, x2: L + cw * i, y2: y0 + rh * 10, class: 'guide' }));
+    });
+    const rows = [
+      ['Sandbox security', [[0, 0]], '#239 injection scanning'],
+      ['Credentials and token mint', [[0, 1]], '#503 OIDC mint'],
+      ['Review agent and fork PRs', [[0, 0], [7, 7]], '#9849 fork PRs'],
+      ['Install and distribution', [[1, 1]], '#799 per-repo mode'],
+      ['Docs site and guides', [[1, 2]], '#2701 VitePress'],
+      ['Supply-chain pinning', [[2, 3]], '#2615 SHA pins'],
+      ['Custom agents, harness protocol', [[3, 6]], '#6972 agent new'],
+      ['Multi-runtime: pi, Codex', [[4, 5]], '#6926 Codex runtime'],
+      ['Behaviour tests, emulator', [[4, 7]], 'agents#1576 suites'],
+      ['Inference gateway, fleet', [[6, 6]], 'org#26 gateway']
+    ];
+    rows.forEach(([t, spans, pr], r) => {
+      const y = y0 + r * rh;
+      gantt.appendChild(el('text', { x: 0, y: y + 17, class: 't' }, t));
+      gantt.appendChild(el('text', { x: 0, y: y + 32, class: 'd' }, pr));
+      spans.forEach(([a, b]) => gantt.appendChild(el('rect', { x: L + cw * a + 3, y: y + 6, width: cw * (b - a + 1) - 6, height: 22, rx: 11, fill: r % 3 === 0 ? 'var(--hot)' : r % 3 === 1 ? 'var(--r2)' : 'var(--r3)' })));
+    });
+  }
+
+  /* ---------- Stack: slabs ---------- */
+  const slabs = document.getElementById('slabs');
+  if (slabs) {
+    const layers = [
+      ['Two hosts, isolated by intent', 'a main machine on macOS and a Linux workstation', 'var(--r4)'],
+      ['Five runtimes', 'Claude Code · pi · Codex · Antigravity · OpenCode', 'var(--r2)'],
+      ['Shared agent base', ['15 agents · 14 skills · hooks on four runtimes and git', 'agents ported to Codex and OpenCode · pi extensions · a workflow'], 'var(--r3)'],
+      ['Memory', '125 notes · session index · weekly dream pass', 'var(--r4)'],
+      ['Projects', 'fullsend · cicaddy · emulator · gateways', 'var(--r1)'],
+      ['Pages', 'research site · artifacts like this one', 'var(--r2)']
+    ];
+    const cx = 270, w = 200, h = 56, th = 22, gap = 74, by = 470;
+    layers.forEach(([name, sub, c], i) => {
+      const y = by - i * gap;
+      const g = el('g', {});
+      g.appendChild(el('ellipse', { cx: cx + 10, cy: y + th + 10, rx: w + 10, ry: h * .45, fill: 'var(--ink)', 'fill-opacity': .08 }));
+      g.appendChild(el('path', { d: `M${cx - w} ${y} L${cx} ${y + h / 2} L${cx + w} ${y} L${cx + w} ${y + th} L${cx} ${y + h / 2 + th} L${cx - w} ${y + th} Z`, fill: c }));
+      g.appendChild(el('path', { d: `M${cx} ${y + h / 2} L${cx + w} ${y} L${cx + w} ${y + th} L${cx} ${y + h / 2 + th} Z`, fill: 'var(--ink)', 'fill-opacity': .22 }));
+      g.appendChild(el('path', { d: `M${cx - w} ${y} L${cx} ${y - h / 2} L${cx + w} ${y} L${cx} ${y + h / 2} Z`, fill: c }));
+      g.appendChild(el('path', { d: `M${cx - w} ${y} L${cx} ${y - h / 2} L${cx + w} ${y}`, fill: 'none', stroke: '#fff', 'stroke-opacity': .55, 'stroke-width': 2 }));
+      g.appendChild(el('line', { x1: cx + w + 8, y1: y + 4, x2: 520, y2: y + 4, class: 'ln' }));
+      g.appendChild(el('circle', { cx: 520, cy: y + 4, r: 4, fill: 'var(--hot)' }));
+      g.appendChild(el('text', { x: 534, y: y, class: 'h' }, name));
+      [].concat(sub).forEach((line, k) => g.appendChild(el('text', { x: 534, y: y + 20 + k * 16, class: 'd' }, line)));
+      slabs.appendChild(g);
+    });
+  }
+
+  /* ---------- Echoes: one row per idea ---------- */
+  const echo = document.getElementById('echo');
+  if (echo) {
+    const day = (y, m, d) => new Date(y, m - 1, d).getTime();
+    const t0 = day(2025, 8, 1), t1 = day(2026, 12, 31), X0 = 250, X1 = 975;
+    const ex = t => X0 + (X1 - X0) * (t - t0) / (t1 - t0);
+    const tw = s => s.length * 6.4;
+    /* idea, [signal date, label], my build date, [release date, label], optional [architecture choice date, label] */
+    const R = [
+      ['Agents in CI pipelines', [day(2025, 8, 12), 'gh-aw repo'], day(2025, 8, 25), [day(2026, 2, 13), 'gh-aw preview']],
+      ['No long-lived secrets', [day(2026, 3, 16), 'OpenShell public'], day(2026, 5, 12), [day(2026, 4, 16), 'OpenClaw adopts it'], [day(2026, 3, 31), 'Architecture choice']],
+      ['Review agent on every PR', [day(2026, 3, 9), 'Code Review preview'], day(2026, 4, 23), [day(2026, 10, 15), 'Code Review GA']],
+      ['The harness', [day(2026, 2, 11), 'Harness engineering'], day(2026, 4, 7), [day(2026, 10, 20), 'Gartner trend']],
+      ['Agents fix their own PRs', [day(2026, 3, 26), 'Claude Code auto-fix'], day(2026, 4, 7), [day(2026, 11, 23), 'PR Steward']],
+      ['Model routing', [day(2026, 7, 31), 'Router wave'], day(2026, 9, 9), [day(2026, 9, 10), 'LiteLLM router']],
+      ['Memory that dreams', [day(2026, 3, 24), 'auto-dream spotted'], day(2026, 11, 26), [day(2026, 6, 4), 'ChatGPT Dreaming']]
+    ];
+    /* legend */
+    echo.appendChild(el('circle', { cx: 260, cy: 18, r: 7, fill: 'var(--panel)', stroke: 'var(--ink)', 'stroke-width': 2.5 }));
+    echo.appendChild(el('text', { x: 274, y: 23, class: 'd' }, 'Public signal'));
+    echo.appendChild(el('circle', { cx: 390, cy: 18, r: 7, fill: 'var(--hot)' }));
+    echo.appendChild(el('text', { x: 404, y: 23, class: 'd' }, 'My build'));
+    echo.appendChild(el('rect', { x: 484, y: 11, width: 14, height: 14, fill: 'var(--ink)' }));
+    echo.appendChild(el('text', { x: 506, y: 23, class: 'd' }, 'Consolidated release'));
+    const diamond = (x, y) => el('polygon', { points: `${x},${y - 9} ${x + 9},${y} ${x},${y + 9} ${x - 9},${y}`, fill: 'var(--panel)', stroke: 'var(--hot)', 'stroke-width': 2.5 });
+    echo.appendChild(diamond(668, 18));
+    echo.appendChild(el('text', { x: 684, y: 23, class: 'd' }, 'Architecture choice'));
+    const y0 = 75, rh = 54, yAxis = y0 + rh * R.length - 10;
+    [[2025, 8], [2025, 9], [2025, 10], [2025, 11], [2025, 12], ...[1,2,3,4,5,6,7,8,9,10,11,12].map(m => [2026, m])].forEach(([y, m]) => {
+      const x = ex(day(y, m, 1));
+      echo.appendChild(el('line', { x1: x, y1: 40, x2: x, y2: yAxis, class: 'guide' }));
+      echo.appendChild(el('text', { x, y: yAxis + 20, 'text-anchor': 'middle', class: 'd' }, ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m - 1] + (m === 1 ? ' 26' : m === 8 && y === 2025 ? ' 25' : '')));
+    });
+    R.forEach(([name, sig, build, rel, dec], i) => {
+      const y = y0 + i * rh;
+      echo.appendChild(el('text', { x: 0, y: y + 5, class: 't' }, name));
+      const pts = [['s', sig[0], sig[1]], ['b', build, ''], ['r', rel[0], rel[1]]].sort((p, q) => p[1] - q[1]);
+      echo.appendChild(el('line', { x1: ex(pts[0][1]), y1: y, x2: ex(pts[2][1]), y2: y, stroke: 'var(--muted)', 'stroke-width': 2 }));
+      echo.appendChild(el('line', { x1: ex(sig[0]), y1: y, x2: ex(build), y2: y, stroke: 'var(--hot)', 'stroke-width': 3, 'stroke-dasharray': '6 4' }));
+      [...pts].sort((p, q) => (p[0] === 'b') - (q[0] === 'b')).forEach(([k, t, label]) => {
+        const j = pts.findIndex(p => p[0] === k), x = ex(t);
+        if (k === 's') echo.appendChild(el('circle', { cx: x, cy: y, r: 7, fill: 'var(--panel)', stroke: 'var(--ink)', 'stroke-width': 2.5 }));
+        if (k === 'r') echo.appendChild(el('rect', { x: x - 7, y: y - 7, width: 14, height: 14, fill: 'var(--ink)' }));
+        if (k === 'b') echo.appendChild(el('circle', { cx: x, cy: y, r: 8, fill: 'var(--hot)', stroke: 'var(--panel)', 'stroke-width': 2 }));
+        if (!label) return;
+        let ax = 'middle', lx = x, ly = y - 13;
+        if (j === 0 && x - tw(label) - 12 > X0 - 10) { ax = 'end'; lx = x - 12; ly = y + 4; }
+        else if (j === 2 && x + tw(label) + 12 < 1000) { ax = 'start'; lx = x + 12; ly = y + 4; }
+        else if (j === 0) { ax = 'start'; lx = x - 6; ly = y + 22; }
+        echo.appendChild(el('text', { x: lx, y: ly, 'text-anchor': ax, class: 'd' }, label));
+      });
+      if (dec) {
+        echo.appendChild(diamond(ex(dec[0]), y));
+        echo.appendChild(el('text', { x: ex(dec[0]), y: y + 24, 'text-anchor': 'middle', class: 'd' }, dec[1]));
+      }
+    });
+  }
+
+  /* ---------- 2027 sunrise ---------- */
+  const sr = document.getElementById('sunrise');
+  if (sr) {
+    const cx = 500, cy = 300, R = 70;
+    sr.appendChild(el('rect', { x: 0, y: 0, width: 1000, height: 300, fill: 'var(--sky)' }));
+    const themes = ['Harness: product or absorbed?', 'Agent teams and swarms', 'Human attention is scarce', '10x acceleration', 'Self-improving loops', 'Security leads token spend'];
+    themes.forEach((t, i) => {
+      const a = Math.PI * (1.08 + .84 * i / (themes.length - 1));
+      const r1 = R + 16, r2 = R + 120 + (i % 2) * 40;
+      const x2 = cx + Math.cos(a) * r2, y2 = cy + Math.sin(a) * r2;
+      sr.appendChild(el('line', { x1: cx + Math.cos(a) * r1, y1: cy + Math.sin(a) * r1, x2, y2, stroke: 'var(--hot)', 'stroke-width': 5, 'stroke-linecap': 'round' }));
+      const anchor = Math.cos(a) < -.2 ? 'end' : Math.cos(a) > .2 ? 'start' : 'middle';
+      sr.appendChild(el('text', { x: x2 + Math.cos(a) * 12, y: y2 + Math.sin(a) * 12 + 4, 'text-anchor': anchor, class: 't' }, t));
+    });
+    sr.appendChild(el('circle', { cx, cy, r: R, fill: 'var(--hot)' }));
+    sr.appendChild(el('circle', { cx: cx - 18, cy: cy - 22, r: R * .55, fill: '#fff', 'fill-opacity': .14 }));
+    sr.appendChild(el('rect', { x: 0, y: cy, width: 1000, height: 60, fill: 'var(--ground)' }));
+    sr.appendChild(el('path', { d: 'M0 312 Q250 304 500 312 T1000 312', fill: 'none', stroke: '#F4ECE6', 'stroke-opacity': .3, 'stroke-width': 2 }));
+    sr.appendChild(el('path', { d: 'M120 330 Q380 322 640 330 T1000 330', fill: 'none', stroke: '#F4ECE6', 'stroke-opacity': .18, 'stroke-width': 2 }));
+    sr.appendChild(el('text', { x: cx, y: cy - 14, 'text-anchor': 'middle', class: 'h', style: 'fill:#fff' }, '2027'));
+  }
+
+  /* ---------- Index drawer, highlight, diagram zoom ---------- */
+  const nav = document.getElementById('page-index'), toggle = document.querySelector('.nav-toggle');
+  const docked = window.matchMedia ? window.matchMedia('(min-width:1600px)') : { matches: true };
+  const setNav = open => { nav.classList.toggle('open', open); toggle.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+  if (nav && toggle) {
+    toggle.addEventListener('click', e => { e.stopPropagation(); setNav(!nav.classList.contains('open')); });
+    nav.addEventListener('click', e => { if (e.target.closest('a') && !docked.matches) setNav(false); });
+    document.addEventListener('click', e => { if (!docked.matches && nav.classList.contains('open') && !nav.contains(e.target)) setNav(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setNav(false); toggle.focus(); } });
+  }
+  const links = [...document.querySelectorAll('nav.side a[href^="#"]')];
+  const map = links.map(a => ({ a, s: document.querySelector(a.getAttribute('href')) })).filter(x => x.s);
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) map.forEach(x => x.a.classList.toggle('active', x.s === e.target)); }), { rootMargin: '-20% 0px -70% 0px' });
+    map.forEach(x => io.observe(x.s));
+  }
+  const overlay = document.createElement('div');
+  overlay.className = 'dz-overlay'; overlay.hidden = true;
+  overlay.setAttribute('role', 'dialog'); overlay.setAttribute('aria-modal', 'true'); overlay.setAttribute('aria-label', 'Illustration, full screen');
+  overlay.innerHTML = '<div class="dz-bar"><span class="dz-title"></span><button type="button" data-z="out" aria-label="Zoom out">&minus;</button><span class="dz-level" aria-live="polite">100%</span><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="fit">Fit</button><button type="button" data-z="close">Close</button></div><div class="dz-stage"></div><div class="dz-hint">Drag to pan. Ctrl or Cmd plus scroll to zoom. Esc closes.</div>';
+  document.body.appendChild(overlay);
+  const stage = overlay.querySelector('.dz-stage'), level = overlay.querySelector('.dz-level'), titleEl = overlay.querySelector('.dz-title');
+  let svgEl = null, natW = 0, natH = 0, scale = 1, lastFocus = null;
+  const applyScale = () => { if (!svgEl) return; svgEl.style.width = Math.round(natW * scale) + 'px'; level.textContent = Math.round(scale * 100) + '%'; };
+  const fit = () => { if (!svgEl) return; const bw = (stage.clientWidth - 48) / natW, bh = natH ? (stage.clientHeight - 48) / natH : bw; scale = Math.max(.2, Math.min(4, Math.min(bw, bh))); applyScale(); };
+  const openDiagram = d => {
+    const src = d.querySelector('svg'); if (!src) return;
+    lastFocus = document.activeElement; stage.innerHTML = '';
+    svgEl = src.cloneNode(true); svgEl.removeAttribute('height'); svgEl.style.maxWidth = 'none';
+    const vb = svgEl.viewBox && svgEl.viewBox.baseVal; natW = (vb && vb.width) || 800; natH = (vb && vb.height) || 0;
+    stage.appendChild(svgEl);
+    const sec = d.closest('section'), h = sec && sec.querySelector('h2');
+    titleEl.textContent = h ? h.textContent : 'Illustration';
+    overlay.hidden = false; document.documentElement.style.overflow = 'hidden'; fit();
+    overlay.querySelector('[data-z="close"]').focus();
+  };
+  const closeDiagram = () => { if (overlay.hidden) return; overlay.hidden = true; stage.innerHTML = ''; svgEl = null; document.documentElement.style.overflow = ''; if (lastFocus && lastFocus.focus) lastFocus.focus(); };
+  overlay.querySelector('.dz-bar').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const z = b.dataset.z;
+    if (z === 'in') { scale = Math.min(6, scale * 1.25); applyScale(); }
+    else if (z === 'out') { scale = Math.max(.2, scale / 1.25); applyScale(); }
+    else if (z === 'fit') fit();
+    else if (z === 'close') closeDiagram();
+  });
+  document.addEventListener('keydown', e => { if (!overlay.hidden && e.key === 'Escape') closeDiagram(); });
+  stage.addEventListener('wheel', e => { if (!(e.ctrlKey || e.metaKey)) return; e.preventDefault(); scale = e.deltaY < 0 ? Math.min(6, scale * 1.1) : Math.max(.2, scale / 1.1); applyScale(); }, { passive: false });
+  let drag = null;
+  stage.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') return; drag = { x: e.clientX, y: e.clientY, l: stage.scrollLeft, t: stage.scrollTop }; stage.classList.add('dragging'); });
+  window.addEventListener('pointermove', e => { if (!drag) return; stage.scrollLeft = drag.l - (e.clientX - drag.x); stage.scrollTop = drag.t - (e.clientY - drag.y); });
+  window.addEventListener('pointerup', () => { drag = null; stage.classList.remove('dragging'); });
+  document.querySelectorAll('figure.diagram').forEach(d => {
+    const btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'diagram-expand'; btn.textContent = 'Expand'; btn.setAttribute('aria-label', 'Open illustration full screen');
+    d.appendChild(btn);
+    btn.addEventListener('click', e => { e.stopPropagation(); openDiagram(d); });
+    d.addEventListener('click', e => { if (!e.target.closest('a')) openDiagram(d); });
+  });
+}
+</script>
+</body>
+</html>
